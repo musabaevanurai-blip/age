@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        button{
+            background-color: bisque;
+            border-radius: 5px;
+            transition: 0.2s;}
+            
+        button:hover{
+            transform: scale(1.1);
+        }
+        h2{
+            font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    
+<h2>Жаш стадиясын текшерүү</h2>
+<input type="number" id="age" placeholder="Жашты киргиз">
+<button onclick="checkLife()">Текшер</button>
+<p id="lifeResult"></p>
+
+<h2>Жуп же так сан</h2>
+<input type="number" id="number" placeholder="Санды киргиз">
+<button onclick="checkEven()">Текшер</button>
+<p id="evenResult"></p>
+
+<script>
+// 🔹 Тапшырма 1
+function checkLifeStage(age) {
+    if (age >= 0 && age <= 6) {
+        return "Бала";
+    } else if (age >= 7 && age <= 17) {
+        return "Өспүрүм";
+    } else if (age >= 18 && age <= 59) {
+        return "Чоң адам";
+    } else if (age >= 60) {
+        return "Карылар";
+    } else {
+        return "Туура эмес сан";
+    }
+}
+
+function checkLife() {
+    let age = document.getElementById("age").value;
+    let result = checkLifeStage(age);
+
+    console.log("Жаш стадиясы:", result); 
+    document.getElementById("lifeResult").textContent = result; 
+}
+
+// 🔹 Тапшырма 2
+function isEven(number) {
+    if (number % 2 === 0) {
+        return "Жуп сан";
+    } else {
+        return "Так сан";
+    }
+}
+
+function checkEven() {
+    let number = document.getElementById("number").value;
+    let result = isEven(number);
+
+    console.log("Сан түрү:", result); 
+    document.getElementById("evenResult").textContent = result;
+}
+</script>
+</body>
+</html>
